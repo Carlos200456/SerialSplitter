@@ -5,6 +5,6 @@
     <SerialPort1>       name="COM4" baudrate="57600" stopbits="One" parity="None" databits="8" </SerialPort1>
     <SerialPort2>       name="COM3" baudrate="57600" stopbits="One" parity="None" databits="8" </SerialPort2>
     <SerialPort3>       name="COM1" baudrate="38400" stopbits="One" parity="None" databits="8" </SerialPort3>
-    <Power>             VCC="15.30"    LOW_Limit="015"   HI_Limit="030"   Cine_LOW_Limit="025"   Cine_HI_Limit="040" Offset_Max_Fluoro="004" Offset_Max_Cine="003" DEBUG="1"</Power>
+    <Power>             VCC="15.30"    LOW_Limit="030"   HI_Limit="050"   Cine_LOW_Limit="025"   Cine_HI_Limit="045" Offset_Max_Fluoro="001" Offset_Max_Cine="001" DEBUG="1"</Power>
   </Configuration>
 </root>
