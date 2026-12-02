@@ -24,7 +24,7 @@ namespace SerialSplitter
     public partial class Form1 : Form
     {
         string SW_Version = "4.0\r";        // =======> Version de software para compatibilidad
-        string VHKV, VHMA, VHMS, VNKV, VNMA, VNMS, VAKV, VAMA, VAMS, VEKV, VEMA, VEMS, VUEKV, VUEMA, VUEMS, VFKV, VFMA, VFMS, CIKV, CIMA, CIMS, CHKV, CHMA, CHMS, FMKV, FMMA, FMMS, F1KV, F1MA, F1MS, F2KV, F2MA, F2MS, F3KV, F3MA, F3MS, F4KV, F4MA, F4MS, SerialNumber = "";
+        string SerialNumber = "";
         string dataIN1 = "", dataIN2 = "", dataIN3 = "", dataOUT1 = "", dataOUT2 = "", dataOUT3 = "", path, textKVP, textKVN, textmAReal, textRmA, LastER, textSFI, textSRE, textSCC, textSIC, textSUC, textUPW, textHU, textVCC, message;
         string Serial1PortName, Serial1BaudRate, Serial1DataBits, Serial1StopBits, Serial1Parity, Serial2PortName, Serial2BaudRate, Serial2DataBits, Serial2StopBits, Serial2Parity, Serial3PortName, Serial3BaudRate, Serial3DataBits, Serial3StopBits, Serial3Parity;
 
@@ -48,8 +48,7 @@ namespace SerialSplitter
         bool RX_On = false;
         bool AEC_Lock = false;     // false: el ABC regula desde el primer FluoroOn (con true recien regulaba tras el primer FluoroOff)
         public static float VCC = 0.0f;
-        int Counter, VHKVOF = 15, VNKVOF = 12, VAKVOF = 12, VEKVOF = 6, VUEKVOF = 6, VFKVOF = 6, CIKVOF = 4, CHKVOF = 4, 
-            LOW_Limit, HI_Limit, Cine_LOW_Limit, Cine_HI_Limit, Offset_KV_Cine, AnalogData, Old_AnalogData, ValorMedioCine, 
+        int Counter, LOW_Limit, HI_Limit, Cine_LOW_Limit, Cine_HI_Limit, AnalogData, Old_AnalogData, ValorMedioCine, 
             ValorMedioFluoro, Demora_SendKV, Demora_AEC, Offset_Max_Fluoro, Offset_Max_Cine, Service, ActualFL = 0;
         int dif_aec = 0;
         // float mxs;
@@ -239,79 +238,6 @@ namespace SerialSplitter
                                     Serial3DataBits = getBetween(s1, "databits=", -1);
                                     Serial3StopBits = getBetween(s1, "stopbits=", -1);
                                     Serial3Parity = getBetween(s1, "parity=", -1);
-                                    break;
-                                case "VascularHead":
-                                    VHKV = getBetween(s1, "Kv=", -1);
-                                    VHKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    VHMA = getBetween(s1, "mA=", -1);
-                                    VHMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "VascularNeck":
-                                    VNKV = getBetween(s1, "Kv=", -1);
-                                    VNKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    VNMA = getBetween(s1, "mA=", -1);
-                                    VNMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "Cine":
-                                    CIKV = getBetween(s1, "Kv=", -1);
-                                    CIKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    CIMA = getBetween(s1, "mA=", -1);
-                                    CIMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "VascularArms":
-                                    VUEKV = getBetween(s1, "Kv=", -1);
-                                    VUEKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    VUEMA = getBetween(s1, "mA=", -1);
-                                    VUEMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "VascularAbdomen":
-                                    VAKV = getBetween(s1, "Kv=", -1);
-                                    VAKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    VAMA = getBetween(s1, "mA=", -1);
-                                    VAMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "VascularLegs":
-                                    VEKV = getBetween(s1, "Kv=", -1);
-                                    VEKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    VEMA = getBetween(s1, "mA=", -1);
-                                    VEMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "VascularFoot":
-                                    VFKV = getBetween(s1, "Kv=", -1);
-                                    VFKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    VFMA = getBetween(s1, "mA=", -1);
-                                    VFMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "Heart":
-                                    CHKV = getBetween(s1, "Kv=", -1);
-                                    CHKVOF = Convert.ToInt32(getBetween(s1, "KvOffSet=", -1));
-                                    CHMA = getBetween(s1, "mA=", -1);
-                                    CHMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "FLUOROMAP":
-                                    FMKV = getBetween(s1, "Kv=", -1);
-                                    FMMA = getBetween(s1, "mA=", -1);
-                                    FMMS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "FLUORO1":
-                                    F1KV = getBetween(s1, "Kv=", -1);
-                                    F1MA = getBetween(s1, "mA=", -1);
-                                    F1MS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "FLUORO2":
-                                    F2KV = getBetween(s1, "Kv=", -1);
-                                    F2MA = getBetween(s1, "mA=", -1);
-                                    F2MS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "FLUORO3":
-                                    F3KV = getBetween(s1, "Kv=", -1);
-                                    F3MA = getBetween(s1, "mA=", -1);
-                                    F3MS = getBetween(s1, "ms=", -1);
-                                    break;
-                                case "FLUORO4":
-                                    F4KV = getBetween(s1, "Kv=", -1);
-                                    F4MA = getBetween(s1, "mA=", -1);
-                                    F4MS = getBetween(s1, "ms=", -1);
                                     break;
                                 case "Power":
                                     VCC = Convert.ToSingle(getBetween(s1, "VCC=", -1));
@@ -1068,55 +994,20 @@ namespace SerialSplitter
                 }
             }
 
+            // Tecnica de cine de la anatomia elegida en el DRA: "TEC [KV070] MA200 TC012".
+            // Los kV vienen solo si la anatomia los tiene distintos de 0; mA y ms de cine siempre.
+            // En fluoro no se manda tecnica: alcanza con FPS/ms del DRA y el ABC.
+            if (s.StartsWith("TEC"))
+            {
+                var cmds = new List<string>();
+                foreach (var tok in s.Substring(3).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+                    if (tok.StartsWith("KV") || tok.StartsWith("MA") || tok.StartsWith("TC")) cmds.Add(tok);
+                await SendCommands(cmds.ToArray());
+                return;
+            }
+
             switch (s)
             {
-                case "Head":
-                    if (VHKV != "000") await SendCommands("KV" + VHKV, "MA" + VHMA, "TC" + VHMS); else await SendCommands("MA" + VHMA, "TC" + VHMS);
-                    Offset_KV_Cine = VHKVOF; // 15
-                    break;
-                case "Neck":
-                    if (VNKV != "000") await SendCommands("KV" + VNKV, "MA" + VNMA, "TC" + VNMS); else await SendCommands("MA" + VNMA, "TC" + VNMS);
-                    Offset_KV_Cine = VNKVOF; // 15
-                    break;
-                case "Cine":
-                    if (CIKV != "000") await SendCommands("KV" + CIKV, "MA" + CIMA, "TC" + CIMS); else await SendCommands("MA" + CIMA, "TC" + CIMS);
-                    Offset_KV_Cine = CIKVOF; // 4
-                    break;
-                case "Arms":
-                    if (VUEKV != "000") await SendCommands("KV" + VUEKV, "MA" + VUEMA, "TC" + VUEMS); else await SendCommands("MA" + VUEMA, "TC" + VUEMS);
-                    Offset_KV_Cine = VUEKVOF; // 6
-                    break;
-                case "Abdomen":
-                    if (VAKV != "000") await SendCommands("KV" + VAKV, "MA" + VAMA, "TC" + VAMS); else await SendCommands("MA" + VAMA, "TC" + VAMS);
-                    Offset_KV_Cine = VAKVOF; // 12
-                    break;
-                case "Legs":
-                    if (VEKV != "000") await SendCommands("KV" + VEKV, "MA" + VEMA, "TC" + VEMS); else await SendCommands("MA" + VEMA, "TC" + VEMS);
-                    Offset_KV_Cine = VEKVOF; // 6
-                    break;
-                case "Foot":
-                    if (VFKV != "000") await SendCommands("KV" + VFKV, "MA" + VFMA, "TC" + VFMS); else await SendCommands("MA" + VFMA, "TC" + VFMS);
-                    Offset_KV_Cine = VFKVOF; // 6
-                    break;
-                case "Heart":
-                    if (CHKV != "000") await SendCommands("KV" + CHKV, "MA" + CHMA, "TC" + CHMS); else await SendCommands("MA" + CHMA, "TC" + CHMS);
-                    Offset_KV_Cine = CHKVOF; // 4
-                    break;
-                case "FLUOROMAP":
-                    await SendCommands("KZ" + FMKV, "MZ" + FMMA, "TX" + FMMS);
-                    break;
-                case "FLUORO1":
-                    await SendCommands("KZ" + F1KV, "MZ" + F1MA, "TX" + F1MS);
-                    break;
-                case "FLUORO2":
-                    await SendCommands("KZ" + F2KV, "MZ" + F2MA, "TX" + F2MS);
-                    break;
-                case "FLUORO3":
-                    await SendCommands("KZ" + F3KV, "MZ" + F3MA, "TX" + F3MS);
-                    break;
-                case "FLUORO4":
-                    await SendCommands("KZ" + F4KV, "MZ" + F4MA, "TX" + F4MS);
-                    break;
                 case "FluoroOff":
                     // No action needed
                     break;
