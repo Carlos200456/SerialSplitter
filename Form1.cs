@@ -249,6 +249,9 @@ namespace SerialSplitter
                                     Offset_Max_Cine = Convert.ToInt32(getBetween(s1, "Offset_Max_Cine=", -1));
                                     Service = Convert.ToInt32(getBetween(s1, "DEBUG=", -1));
                                     break;
+                                case "Dose":
+                                    LeerConfigDosis(s1);    // constantes del calculo de dosis (ver Form1.Dosis.cs)
+                                    break;
                                 default:
                                     break;
                             }
@@ -469,6 +472,7 @@ namespace SerialSplitter
             //if (Demora_SendKV > 0) Demora_SendKV -= 1;
             if (Demora_AEC > 0) Demora_AEC -= 1;
             UpdateFluoroDisplay();
+            RefrescarDosis();
         }
 
         // ================== Contador de fluoroscopia (5 min) ==================
@@ -982,6 +986,13 @@ namespace SerialSplitter
                 return;
 
             textBoxUDP.Text = s;
+
+            // Total de dosis del estudio que el DRA acaba de cargar (ver Form1.Dosis.cs)
+            if (s.StartsWith("DOSE "))
+            {
+                FijarDosisDesdeDRA(s);
+                return;
+            }
 
             // Helper to send a sequence of commands with delay
             async Task SendCommands(params string[] commands)
