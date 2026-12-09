@@ -422,8 +422,42 @@ namespace SerialSplitter
                     textBoxER.Text = "Falla de Relay Foco Grueso";
                     LoggearError();
                     break;
+                // Codigos que faltaban respecto de Pimax_Gen_Pannel
+                case "HPC":     // Inverter en High Power a pesar que el Relay de RAD este deshabilitado
+                    textBoxER.Text = "Contactor RAD activado en Fluoro";
+                    LoggearError();
+                    break;
+                case "HUL":     // el generador no prepara / no arranca fluoro con HU >= 80%, y corta la fluoro sobre 85%
+                    textBoxER.Text = "Tubo caliente (HU " + (textHU ?? "").Trim() + "%): esperar enfriamiento";
+                    LoggearError();
+                    break;
+                case "HUOK":    // las HU bajaron del limite: rayos disponibles otra vez
+                    textBoxER.Text = "Tubo enfriado (HU " + (textHU ?? "").Trim() + "%): rayos disponibles";
+                    LoggearError();
+                    break;
+                case "OVC":
+                    textBoxER.Text = "Sobrecorriente en Tubo de Rayos X";
+                    LoggearError();
+                    break;
+                case "PED":
+                    textBoxER.Text = "Disparo abortado por el operador";
+                    LoggearError();
+                    break;
+                case "EEF":
+                    textBoxER.Text = "Memoria FLASH sin inicializar";
+                    LoggearError();
+                    break;
+                case "XRC":
+                    textBoxER.Text = "Error Placa Filamento";
+                    LoggearError();
+                    break;
                 default:
-                    if (msg != "") textBoxER.Text = msg;
+                    // Codigo desconocido: antes solo se mostraba y no quedaba en el log
+                    if (msg != "")
+                    {
+                        textBoxER.Text = msg;
+                        LoggearError();
+                    }
                     break;
             }
         }
@@ -486,101 +520,7 @@ namespace SerialSplitter
             switch (message)
             {
                 case "ER: ":
-                    if (msg != "\r")
-                    {
-                        textBoxER.Text = "";
-                    }
-                    switch (msg)
-                    {
-                        case "LHB\r":
-                            textBoxER.Text = "Falla de Lampara Testigo Calefaccion";
-                            LoggearError();
-                            break;
-
-                        case "CAP\r":
-                            textBoxER.Text = "Falla de Estator (UCap)";
-                            LoggearError();
-                            break;
-
-                        case "COM\r":
-                            textBoxER.Text = "Falla de Estator (ICom)";
-                            LoggearError();
-                            break;
-
-                        case "IBE\r":
-                            button1.BackColor = Color.Red;
-                            textBoxER.Text = "Falla de Inversor";
-                            LoggearError();
-                            break;
-
-                        case "IBZ\r":
-                            button1.BackColor = Color.Red;  // Inverter error
-                            textBoxER.Text = "GAT Desconectado";
-                            LoggearError();
-                            break;
-
-                        case "FIL\r":
-                            button2.BackColor = Color.Red;
-                            textBoxER.Text = "Falla de Filamento";
-                            LoggearError();
-                            break;
-
-                        case "FCC\r":
-                            textBoxER.Text = "Filamento en Corto Circuito";
-                            button2.BackColor = Color.Red;
-                            LoggearError();
-                            break;
-
-                        case "TMP\r":
-                            button3.BackColor = Color.Red;        // Temperatura Tubo
-                            textBoxER.Text = "Temperatura de Tubo Exedida";
-                            LoggearError();
-                            break;
-
-                        case "EEE\r":
-                            textBoxER.Text = "Falla de Memoria EEPROM";
-                            LoggearError();
-                            break;
-
-                        case "SYM\r":
-                            textBoxER.Text = "Simulador Activado";
-                            break;
-
-                        case "UPW\r":
-                            button1.BackColor = Color.Red;
-                            textBoxER.Text = "Baja Tension en UPower";
-                            LoggearError();
-                            break;
-
-                        case "CPM\r":
-                            // Error Stator Boar Missing
-                            textBoxER.Text = "Falla de Estator (CPM)";
-                            button3.BackColor = Color.Red;
-                            LoggearError();
-                            break;
-
-                        case "FPE1\r":
-                            // Fin Prep Board Missing o Relay Pegado
-                            textBoxER.Text = "Verificar Relay Preparacion";
-                            LoggearError();
-                            break;
-
-                        case "ESF0\r":
-                            textBoxER.Text = "Falla de Relay Foco Fino";
-                            LoggearError();
-                            break;
-
-                        case "ESF1\r":
-                            textBoxER.Text = "Falla de Relay Foco Grueso";
-                            LoggearError();
-                            break;
-
-
-                        default:
-                            if (msg != "\r") textBoxER.Text = msg;
-                            break;
-                    }
-                    // buttonCal.BackColor = Color.RosyBrown;
+                    HandleER(msg.Trim());     // mismo manejo (y log) que fuera de los rayos
                     break;
                 case "ET: ":
                     textBoxET.Text = dataIN3.Remove(0, 4);
