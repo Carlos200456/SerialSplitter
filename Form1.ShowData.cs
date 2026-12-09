@@ -81,6 +81,7 @@ namespace SerialSplitter
             }
             else
             {
+                DosisDesdeDRA(dataIN1);
                 dataOUT2 = dataIN1;
                 SafeWriteLine(serialPort2, dataOUT2);
                 if (DEBUG) DisplayData(5, dataOUT2);
@@ -93,6 +94,7 @@ namespace SerialSplitter
                 return;
 
             if (DEBUG) DisplayData(2, dataIN2);
+            DosisDesdeNanoIF(dataIN2);
 
             // Always forward data to serialPort1 exept on specific commands
             if (dataIN2.Contains("*"))
@@ -137,6 +139,7 @@ namespace SerialSplitter
             }
 
             if (DEBUG) DisplayData(3, dataIN3);
+            DosisDesdeGenerador(dataIN3);
 
             // Extract message type and payload
             string msgType = dataIN3.Length > 4 ? dataIN3.Substring(0, 4) : dataIN3;
@@ -476,6 +479,7 @@ namespace SerialSplitter
         private void ShowDataReduced(object sender, EventArgs e)
         {
             string msg;
+            DosisDesdeGenerador(dataIN3);
             if (dataIN3.Length > 4) msg = dataIN3.Remove(0, 4); else msg = "";
             // ACK = false;
             // NACK = false;
