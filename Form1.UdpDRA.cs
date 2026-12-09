@@ -143,6 +143,7 @@ namespace SerialSplitter
             }
             else
             {
+                DosisDesdeDRA(line);
                 SafeWriteLine(serialPort2, line);
                 if (DEBUG) PostToUI(() => DisplayData(5, line));
             }
